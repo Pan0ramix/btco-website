@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitcoinOil (BTCO) | Wallet, node and mining guides</title>
+<meta name="description" content="Get BitcoinOil Core, verify your download, run a BTCO node and learn how merge mining and optional MWEB payments work.">
+<link rel="canonical" href="https://getbitcoinoil.org/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="BitcoinOil (BTCO)">
+<meta property="og:description" content="A community-run cryptocurrency based on Bitcoin Core, merge-mined with Bitcoin, with optional MWEB privacy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getbitcoinoil.org/">
+<meta property="og:image" content="https://getbitcoinoil.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BitcoinOil (BTCO): Bitcoin's code, with private payments when you want them.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BitcoinOil","url":"https://getbitcoinoil.org/"}</script>
+<script src="app.js" defer></script>
+</head>
+<body data-explorer="https://btco-explorer.rodb2008.com">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="BitcoinOil, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 14 28 14 40a18 18 0 0 0 36 0C50 28 40 20 32 6Z" class="drop"/><path d="M24 41a8 8 0 0 0 8 8" class="shine"/></svg>
+      <span>BitcoinOil</span>
+    </a>
+    <nav class="nav-wide" aria-label="Sections">
+      <a href="#start">Get started</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#mining">For pools</a>
+      <a href="#status">Project status</a>
+    </nav>
+    <a class="btn btn-small top-cta" href="#download">Get BitcoinOil Core</a>
+    <details class="nav-narrow">
+      <summary>Sections</summary>
+      <nav aria-label="Sections">
+        <a href="#start">Get started</a>
+        <a href="#download">Download</a>
+        <a href="#node">Run a node</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#mining">For pools</a>
+        <a href="#status">Project status</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Community run · Launched in 2024 · SHA-256</p>
+    <h1>BitcoinOil: Bitcoin's code, with private payments when you want them.</h1>
+    <p class="lead">BitcoinOil (BTCO) runs on its own blockchain. Its software is based on Bitcoin Core 25. Bitcoin pools can mine it alongside Bitcoin with the same work. Since block 157,500 it has MWEB, the optional confidential payments first built for Litecoin. As far as we know, BTCO is the first SHA-256 coin with MWEB.</p>
+    <div class="actions">
+      <a class="btn" href="#start">Get started</a>
+      <a class="btn btn-ghost" href="https://github.com/escapeneo/bitcoinoil/releases">GitHub releases</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Target block time</dt><dd>6 minutes</dd></div>
+      <div><dt>Maximum supply</dt><dd>18,590,000 BTCO</dd></div>
+      <div><dt>Difficulty</dt><dd>Adjusts every block</dd></div>
+      <div><dt>Privacy</dt><dd>Optional, with MWEB</dd></div>
+    </dl>
+    <p class="hero-note">Small project, honest status: <a href="#status">see what works today and what doesn't</a>.</p>
+  </div>
+</section>
+
+<section id="start" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Get started</h2>
+      <p>BitcoinOil Core is the wallet and the full node in one program. Pick what you want to do.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>Use a wallet</h3>
+        <p>Install BitcoinOil Core on Windows, macOS or Linux. It syncs the chain and holds your keys on your computer.</p>
+        <a class="btn btn-small" href="#download">Download and verify</a>
+      </article>
+      <article class="card">
+        <h3>Run a node</h3>
+        <p>Check every block yourself and help new nodes join. You don't need to hold any BTCO.</p>
+        <a class="btn btn-small btn-ghost" href="#node">Node guide</a>
+      </article>
+      <article class="card">
+        <h3>Add BTCO to a pool</h3>
+        <p>A pool already mining Bitcoin can mine BTCO with the same SHA-256 work.</p>
+        <a class="btn btn-small btn-ghost" href="#mining">Pool guide</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2>BitcoinOil Core 25.3.3</h2>
+      <p>The release files are built with Guix, a reproducible build system, and are only published on GitHub. Still on 25.2.0? Upgrade now: it cannot follow the chain past block 157,499.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>Windows</h3>
+        <p>64-bit installer (<code>win64-setup-unsigned.exe</code>) or portable zip (<code>win64.zip</code>).</p>
+        <p class="warn-inline"><strong class="tag">Unsigned</strong> The installer has no publisher signature, so Windows may warn you. Verify the file before opening it.</p>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">Windows files on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>macOS</h3>
+        <p>Apple Silicon (<code>arm64</code>) or Intel (<code>x86_64</code>) disk image, plus command-line archives.</p>
+        <p class="warn-inline"><strong class="tag">Unsigned</strong> Verify the disk image first, then follow the three macOS steps in the release notes.</p>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">macOS files on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>Linux</h3>
+        <p>x86_64 archive (<code>x86_64-linux-gnu.tar.gz</code>) with the graphical wallet, the daemon and the command-line tools.</p>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">Linux files on GitHub</a>
+      </article>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>Verify your download before opening it</h3>
+        <p>Download <code>SHA256SUMS</code> from the same release. Find the line with your exact filename. Then compute your file's hash:</p>
+<pre><code># Windows (PowerShell)
+Get-FileHash -Algorithm SHA256 .\bitcoinoil-25.3.3-win64-setup-unsigned.exe
+# macOS
+shasum -a 256 bitcoinoil-25.3.3-arm64-apple-darwin-unsigned.dmg
+# Linux
+sha256sum bitcoinoil-25.3.3-x86_64-linux-gnu.tar.gz</code></pre>
+        <p>The two hashes must match. If they differ, leave the file unopened and download it again from the release page. A matching hash proves the file is intact. To check who built it, rebuild it with Guix or compare with other people's builds.</p>
+      </div>
+      <div>
+        <h3>Build from source</h3>
+        <p>Command-line tools, on Linux or macOS. For the graphical wallet and other options, follow the build notes in the repository.</p>
+<pre><code>git clone --branch v25.3.3 https://github.com/escapeneo/bitcoinoil.git
+cd bitcoinoil
+contrib/mweb/build_libfmt.sh "$HOME/btco-fmt"
+./autogen.sh
+PKG_CONFIG_PATH="$HOME/btco-fmt/lib/pkgconfig" \
+  ./configure --without-gui --with-incompatible-bdb
+make -j4</code></pre>
+        <p><code>src/bitcoinoild --version</code> should print <code>v25.3.3</code>.</p>
+      </div>
+    </div>
+
+    <aside class="warn">
+      <strong>Electrum (light wallet) is experimental.</strong> It is for testing only. Do not use it with real funds. <a href="https://github.com/Pan0ramix/electrum-btco">Source and test notes</a>
+    </aside>
+  </div>
+</section>
+
+<section id="node" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Run and verify a BitcoinOil node</h2>
+      <p>A full node verifies every block with its own copy of the rules. You can run one without holding BTCO.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Start it</h3><p>Open BitcoinOil-Qt, or run <code>bitcoinoild</code>. It finds peers through DNS seeds, one of them run by the community.</p></li>
+      <li><h3>Let it sync</h3><p>In the wallet, watch the progress bar. On the command line, run <code>bitcoinoil-cli getblockchaininfo</code>. Check that <code>initialblockdownload</code> is <code>false</code> and that <code>blocks</code> equals <code>headers</code>.</p></li>
+      <li><h3>Compare a block at the same height</h3><p>Choose a height both nodes have reached. Run <code>bitcoinoil-cli getblockhash HEIGHT</code> on each node. Matching hashes confirm you agree up to that height.</p></li>
+    </ol>
+    <p class="note">Your node syncs with outbound connections only. To accept incoming peers, allow inbound TCP on P2P port <code>19712</code>. Keep the RPC port private.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head">
+      <h2>What MWEB keeps private</h2>
+      <p>Standard BTCO payments, like Bitcoin payments, show addresses and amounts on the public chain. MWEB (Mimblewimble Extension Blocks) adds an optional confidential area to every block. BitcoinOil uses a port of Litecoin's MWEB code, which has run on Litecoin since 2022.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>How it works</h3>
+        <dl class="spec">
+          <div><dt>Amounts</dt><dd>Hidden inside MWEB. The network still checks that no coins are created from nothing.</dd></div>
+          <div><dt>Addresses</dt><dd>You share a <code>btcomweb1…</code> address. It does not appear as a reusable destination on the public chain.</dd></div>
+          <div><dt>History</dt><dd>Spent MWEB outputs can be removed, so the confidential area stays small.</dd></div>
+          <div><dt>Moving in and out</dt><dd>Moving BTCO into MWEB is a peg-in, moving it out is a peg-out. A peg-out must mature for six blocks before it can be spent.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>What observers can still see</h3>
+        <ul class="ticks">
+          <li>Amounts entering or leaving MWEB stay visible on the public chain. Timing and amounts can help observers link activity.</li>
+          <li>MWEB does not hide your IP address from network peers.</li>
+          <li>The more people use MWEB, the harder it is to single anyone out.</li>
+        </ul>
+        <h3>Why it's there</h3>
+        <ul class="ticks">
+          <li>Payments made inside MWEB don't expose their amounts to anyone reading the chain.</li>
+          <li>It is opt-in. Transparent payments, pools and audits work exactly as before.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="feature">
+      <p class="eyebrow">In development</p>
+      <h3>BTC and BTCO atomic swaps</h3>
+      <p>The goal is to trade BTC and BTCO directly between two people. A contract on both chains makes both payments happen, or neither, so no one holds the other's coins. Together with MWEB, that would let people move between Bitcoin and private BTCO payments without an exchange in the middle.</p>
+      <p class="note">There is no public swap tool yet. We'll post it under <a href="#status">Project status</a> when there is something to test.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="mining" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Merge mining for pools</h2>
+      <p>BTCO accepts AuxPoW proofs. A participating Bitcoin pool commits the BTCO block hash in its coinbase, so its SHA-256 work counts for both chains. It still needs a BTCO node, compatible pool software and monitoring.</p>
+    </div>
+    <div class="two">
+      <dl class="spec">
+        <div><dt>Algorithm</dt><dd>SHA-256d</dd></div>
+        <div><dt>AuxPoW chain ID</dt><dd class="mono">2828 (0x0B0C)</dd></div>
+        <div><dt>RPC</dt><dd><code>getauxblock</code>, or <code>createauxblock</code> with <code>submitauxblock</code></dd></div>
+        <div><dt>Difficulty</dt><dd>ASERT, every block, two-hour half-life</dd></div>
+        <div><dt>Payout address</dt><dd>Legacy <code>B…</code> or SegWit <code>btco1…</code></dd></div>
+      </dl>
+      <div>
+        <p>Run 25.3.3. It refreshes the work handed to pools during long gaps between blocks, so difficulty adjusts on time. Read the release notes for a known YIIMP submission issue.</p>
+        <p>BTCO has a small mining network, and only pools that merge-mine it add to its security. We are looking for more independent pools. <a href="https://github.com/escapeneo/bitcoinoil/issues">Open an issue</a> and we'll help you set up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="protocol">
+  <div class="wrap">
+    <div class="head">
+      <h2>Protocol details</h2>
+      <p>BitcoinOil shares Bitcoin's code base and SHA-256 proof of work. These are the parameters that differ.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="sr">BitcoinOil and Bitcoin parameters</caption>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Bitcoin</th><th scope="col">BitcoinOil</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Maximum supply</th><td>21,000,000</td><td>18,590,000</td></tr>
+          <tr><th scope="row">Target block time</th><td>10 minutes</td><td>6 minutes</td></tr>
+          <tr><th scope="row">Difficulty adjustment</th><td>Every 2,016 blocks</td><td>Every block, ASERT with a two-hour half-life</td></tr>
+          <tr><th scope="row">Confidential payments</th><td>No</td><td>Optional, with MWEB</td></tr>
+          <tr><th scope="row">Proof of work</th><td>SHA-256d</td><td>SHA-256d, merge-mined with Bitcoin</td></tr>
+          <tr><th scope="row">Initial block subsidy</th><td>50, halving every 210,000 blocks</td><td>50, halving every 185,900 blocks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">History</h3>
+    <ol class="timeline">
+      <li><time datetime="2024-10-19">19 Oct 2024</time><div><h4>Launch</h4><p>Genesis block.</p></div></li>
+      <li><time>Block 155,000</time><div><h4>Merge mining</h4><p>AuxPoW activated with chain ID 2828. The original developers had left, and community contributors took over.</p></div></li>
+      <li><time datetime="2026-11-23">23 Nov 2026</time><div><h4>Hard fork at block 157,500</h4><p>ASERT difficulty and MWEB activated.</p></div></li>
+      <li><time>Nov 2026</time><div><h4>25.3.3</h4><p>Fresher merge-mining work, a default wallet fee and a community DNS seed. <a href="https://github.com/escapeneo/bitcoinoil/releases">Release notes</a></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="status" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Project status</h2>
+      <p>Last reviewed 26 Nov 2026.</p>
+    </div>
+
+    <div class="network" id="network">
+      <div class="net-head">
+        <h3>Network</h3>
+        <p class="status" id="net-status" role="status"><span class="badge">Checking explorer…</span> Live data comes from the <a href="https://btco-explorer.rodb2008.com/">community explorer</a>. Your own node is always the best source.</p>
+      </div>
+      <div id="net-live" hidden>
+        <dl class="stats">
+          <div><dt>Block height</dt><dd id="s-height" class="mono"></dd></div>
+          <div><dt>Difficulty</dt><dd id="s-diff" class="mono"></dd></div>
+          <div><dt>Hashrate estimate</dt><dd id="s-hash" class="mono"></dd></div>
+          <div><dt>Latest block</dt><dd id="s-last"></dd></div>
+        </dl>
+        <div class="table-wrap">
+          <table class="blocks">
+            <caption class="sr">Latest blocks</caption>
+            <thead><tr><th scope="col">Height</th><th scope="col">Time (UTC)</th><th scope="col">Transactions</th><th scope="col">Hash</th></tr></thead>
+            <tbody id="blocks"></tbody>
+          </table>
+        </div>
+        <p class="note" id="net-checked"></p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="state">
+        <caption class="sr">Status of each part of the project</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Core node and wallet</th><td><span class="ok">Released</span></td><td>25.3.3, built with Guix.</td></tr>
+          <tr><th scope="row">MWEB</th><td><span class="ok">Active on mainnet</span></td><td>Optional confidential payments since block 157,500.</td></tr>
+          <tr><th scope="row">Community DNS seed</th><td><span class="ok">Included in 25.3.3</span></td><td>Helps new nodes find peers.</td></tr>
+          <tr><th scope="row">Public block explorer</th><td><span class="ok">Live</span></td><td><a href="https://btco-explorer.rodb2008.com/">btco-explorer.rodb2008.com</a>, run by rodb, with MWEB support.</td></tr>
+          <tr><th scope="row">BTC and BTCO atomic swaps</th><td><span class="wip">In development</span></td><td>No public swap tool is available.</td></tr>
+          <tr><th scope="row">Electrum wallet</th><td><span class="wip">Experimental</span></td><td>For testing only. Do not use it with real funds.</td></tr>
+          <tr><th scope="row">Desktop code signing</th><td><span class="no">Unsigned</span></td><td>Verify Windows and macOS files before opening them.</td></tr>
+          <tr><th scope="row">Independent review of the consensus changes</th><td><span class="no">Not yet</span></td><td>The release notes describe AI-assisted reviews. No independent human review has been published.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>Do I need BTCO to run a node?</summary><p>No. A node only downloads and checks blocks. It can hold a wallet, but it doesn't have to.</p></details>
+      <details><summary>Can I use BitcoinOil on my phone?</summary><p>Not yet. BitcoinOil Core runs on Windows, macOS and Linux. The Electrum light wallet is still experimental.</p></details>
+      <details><summary>What can someone see when I use MWEB?</summary><p>They can see the amount and time when coins enter or leave MWEB. They can't see amounts or addresses for payments made inside it. MWEB doesn't hide your IP address.</p></details>
+      <details><summary>How do I check my node without trusting the explorer?</summary><p>Ask another node operator for the block hash at a height you both have, and compare it with <code>bitcoinoil-cli getblockhash HEIGHT</code>.</p></details>
+      <details><summary>Where can I buy BTCO?</summary><p>This site doesn't list markets or prices. Be careful with anyone who contacts you offering to sell BTCO.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Help BitcoinOil grow</h2>
+      <p>The software is in place. What BTCO needs most now is more people using it, more nodes and more independent pools. Community contributors maintain BitcoinOil, so every node, pool and bug report counts.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="#node">Run a node</a>
+      <a class="btn btn-ghost" href="#mining">Add BTCO to your pool</a>
+      <a class="btn btn-ghost" href="https://github.com/escapeneo/bitcoinoil/issues">Report a bug</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>BitcoinOil is free software under the <a href="https://github.com/escapeneo/bitcoinoil/blob/v25.3.3/COPYING">MIT licence</a>, provided as is, without warranty. Nothing on this site is financial advice.</p>
+    <p>This page uses no analytics, cookies or embedded third-party content.</p>
+    <p><a href="https://github.com/escapeneo/bitcoinoil">Source</a> · <a href="https://github.com/escapeneo/bitcoinoil/releases">Releases</a> · <a href="https://github.com/escapeneo/bitcoinoil/issues">Issues</a></p>
+  </div>
+</footer>
+</body>
+</html>
