@@ -34,5 +34,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.getbitcoinoil.org"
+        }
+      ],
+      "destination": "https://getbitcoinoil.org/:path*",
+      "permanent": true
+    }
   ]
 }
