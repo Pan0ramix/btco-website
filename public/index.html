@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BitcoinOil (BTCO) | Wallet, node and mining guides</title>
-<meta name="description" content="Get BitcoinOil Core, verify your download, run a BTCO node and learn how merge mining and optional MWEB payments work.">
+<meta name="description" content="Get BitcoinOil Core, verify your download, run a BTCO node, learn how merge mining works and prepare for the post-quantum upgrade.">
 <link rel="canonical" href="https://getbitcoinoil.org/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="BitcoinOil (BTCO)">
-<meta property="og:description" content="A community-run cryptocurrency based on Bitcoin Core, merge-mined with Bitcoin, with optional MWEB privacy.">
+<meta property="og:description" content="A community-run cryptocurrency based on Bitcoin Core, merge-mined with Bitcoin, moving to quantum-resistant signatures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getbitcoinoil.org/">
 <meta property="og:image" content="https://getbitcoinoil.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BitcoinOil (BTCO): Bitcoin's code, with private payments when you want them.">
+<meta property="og:image:alt" content="BitcoinOil (BTCO): Bitcoin's code, moving to quantum-resistant signatures.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BitcoinOil","url":"https://getbitcoinoil.org/"}</script>
 <script src="app.js" defer></script>
@@ -65,8 +65,8 @@
 <section class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Community run · Launched in 2024 · SHA-256</p>
-    <h1>BitcoinOil: Bitcoin's code, with private payments when you want them.</h1>
-    <p class="lead">BitcoinOil (BTCO) runs on its own blockchain. Its software is based on Bitcoin Core 25. Bitcoin pools can mine it alongside Bitcoin with the same work. Since block 157,500 it has MWEB, the optional confidential payments first built for Litecoin. As far as we know, BTCO is the first SHA-256 coin with MWEB.</p>
+    <h1>BitcoinOil: Bitcoin's code, moving to quantum-resistant signatures.</h1>
+    <p class="lead">BitcoinOil (BTCO) runs on its own blockchain. Its software is based on Bitcoin Core 25. Bitcoin pools can mine it alongside Bitcoin with the same work. Since block 157,500 it has MWEB, the optional confidential payments first built for Litecoin. As far as we know, BTCO is the first SHA-256 coin with MWEB. MWEB will be paused by the planned <a href="#pq">post-quantum upgrade</a>.</p>
     <div class="actions">
       <a class="btn" href="#start">Get started</a>
       <a class="btn btn-ghost" href="https://github.com/escapeneo/bitcoinoil/releases">GitHub releases</a>
@@ -75,7 +75,7 @@
       <div><dt>Target block time</dt><dd>6 minutes</dd></div>
       <div><dt>Maximum supply</dt><dd>18,590,000 BTCO</dd></div>
       <div><dt>Difficulty</dt><dd>Adjusts every block</dd></div>
-      <div><dt>Privacy</dt><dd>Optional, with MWEB</dd></div>
+      <div><dt>Privacy</dt><dd>MWEB, until the post-quantum upgrade</dd></div>
     </dl>
     <p class="hero-note">Small project, honest status: <a href="#status">see what works today and what doesn't</a>.</p>
   </div>
@@ -152,6 +152,7 @@
       <li><h3>Upgrade the wallet</h3><p>When the release that sets the height is out, install it and verify the download as usual. Do this before the guard window starts.</p></li>
       <li><h3>Send your coins to a new address</h3><p>Send them to a <code>btco1z…</code> address of your own wallet before the switch-off. In BitcoinOil Core (Qt), use the "Migrate now" button on the Overview page.</p></li>
       <li><h3>Back up again</h3><p>Old backups do not contain the new post-quantum keys. Once your wallet has made its first <code>btco1z…</code> address, back it up again: File &gt; Backup Wallet in Qt, or <code>backupwallet</code>.</p></li>
+      <li><h3>Move coins out of MWEB</h3><p>If you hold MWEB coins, move them out before the switch-off. From PQHeight on, they can only go to a <code>btco1z…</code> address. MWEB coins left inside after the switch-off are frozen.</p></li>
     </ol>
     <ul class="ticks pq-who">
       <li><strong>Exchange or pool users:</strong> follow your operator's notice. You don't need to act unless they tell you to.</li>
@@ -241,6 +242,7 @@ make -j4</code></pre>
       <h2>What MWEB keeps private</h2>
       <p>Standard BTCO payments, like Bitcoin payments, show addresses and amounts on the public chain. MWEB (Mimblewimble Extension Blocks) adds an optional confidential area to every block. BitcoinOil uses a port of Litecoin's MWEB code, which has run on Litecoin since 2022.</p>
     </div>
+    <aside class="warn"><p><strong>MWEB is being phased out.</strong> The planned <a href="#pq">post-quantum upgrade</a> pauses MWEB at PQHeight: no new peg-ins and no new MWEB payments. From then until the old signatures are switched off (about 4 weeks later), MWEB coins can only be moved out, to a <code>btco1z…</code> address. MWEB coins still inside after that are frozen, with no promise of recovery. No height is set yet; MWEB works as before until then.</p></aside>
     <div class="two">
       <div>
         <h3>How it works</h3>
