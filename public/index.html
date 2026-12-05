@@ -33,6 +33,7 @@
     <nav class="nav-wide" aria-label="Sections">
       <a href="#start">Get started</a>
       <a href="#privacy">Privacy</a>
+      <a href="#pq">Post-quantum</a>
       <a href="#mining">For pools</a>
       <a href="#status">Project status</a>
     </nav>
@@ -44,6 +45,7 @@
         <a href="#download">Download</a>
         <a href="#node">Run a node</a>
         <a href="#privacy">Privacy</a>
+        <a href="#pq">Post-quantum upgrade</a>
         <a href="#mining">For pools</a>
         <a href="#status">Project status</a>
         <a href="#faq">Questions</a>
@@ -51,6 +53,12 @@
     </details>
   </div>
 </header>
+
+<aside class="pq-banner" aria-label="Upcoming upgrade">
+  <div class="wrap">
+    <p><strong>Post-quantum upgrade, in testing.</strong> No activation height is set yet. <a href="#pq">What it is and what to do</a></p>
+  </div>
+</aside>
 
 <main id="main">
 
@@ -96,6 +104,61 @@
         <a class="btn btn-small btn-ghost" href="#mining">Pool guide</a>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="pq">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">In testing · No activation height set</p>
+      <h2>Post-quantum upgrade</h2>
+      <p>BitcoinOil is preparing an upgrade that moves coins to quantum-resistant addresses. It is in testing and nothing described here is in force yet. This section was last updated on 5 Dec 2026.</p>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>Why</h3>
+        <p>Today's BTCO addresses are protected by signatures (ECDSA and Schnorr) that a large enough quantum computer could forge. No such computer exists today. The upgrade adds addresses protected by hash-based signatures (SLH-DSA, NIST FIPS 205), which do not depend on the maths a quantum computer would break.</p>
+        <p>New addresses start with <code>btco1z</code> and are 64 characters long. They use the P2MR output type from BIP 360.</p>
+      </div>
+      <div>
+        <h3>Status</h3>
+        <p>The code is a draft pull request and is being tested. <strong>No activation height is set</strong>, and no date is promised. The schedule below is planned and may change. When a release sets the height, we'll post it here.</p>
+        <p><a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/pull/27">Draft pull request #27</a> <a class="btn btn-small btn-ghost" href="https://github.com/Pan0ramix/bitcoinoil/blob/btco/pq-fork/doc/post-quantum.md">Read the guide</a></p>
+      </div>
+    </div>
+
+    <h3 class="sub">Planned stages</h3>
+    <p class="note">Counted from <strong>PQHeight</strong>, the height at which the upgrade starts. Blocks are 6 minutes apart, so the times are approximate. PQHeight is planned for about 5 days after the release that sets it.</p>
+    <div class="table-wrap">
+      <table class="state">
+        <caption class="sr">Planned stages of the post-quantum upgrade</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">When (planned)</th><th scope="col">What changes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Guard window</th><td>720 blocks before PQHeight (about 3 days)</td><td>No output may be a post-quantum one yet. This keeps early payments from being exploited.</td></tr>
+          <tr><th scope="row">Upgrade starts</th><td>PQHeight</td><td><code>btco1z…</code> addresses become valid. MWEB is paused: coins can only leave it, to a <code>btco1z…</code> address.</td></tr>
+          <tr><th scope="row">Phase A</th><td>PQHeight + 2,016 blocks (about 8 days)</td><td>All new outputs must be post-quantum, including mining rewards. Old-style coins can still be spent, but only to <code>btco1z…</code> addresses.</td></tr>
+          <tr><th scope="row">Old signatures switched off</th><td>PQHeight + 6,720 blocks (about 4 weeks)</td><td>ECDSA and Schnorr signatures stop working. Coins still in old-style addresses are frozen.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="warn">
+      <strong>Frozen coins.</strong> After the switch-off, coins that were not moved cannot be spent. They stay on the chain and the keys stay in your wallet, but <strong>we make no promise that they can ever be recovered</strong>. Move your coins before the switch-off.
+    </aside>
+
+    <h3 class="sub">What you need to do</h3>
+    <ol class="steps pq-steps">
+      <li><h3>Upgrade the wallet</h3><p>When the release that sets the height is out, install it and verify the download as usual. Do this before the guard window starts.</p></li>
+      <li><h3>Send your coins to a new address</h3><p>Send them to a <code>btco1z…</code> address of your own wallet before the switch-off. In BitcoinOil Core (Qt), use the "Migrate now" button on the Overview page.</p></li>
+      <li><h3>Back up again</h3><p>Back up your wallet after the new keys exist, and check that your new balance appears.</p></li>
+    </ol>
+    <ul class="ticks pq-who">
+      <li><strong>Exchange or pool users:</strong> follow your operator's notice. You don't need to act unless they tell you to.</li>
+      <li><strong>Electrum users:</strong> Electrum cannot hold post-quantum coins yet. Move your coins to BitcoinOil Core (the Qt wallet) before Phase A and before the switch-off.</li>
+      <li><strong>Pools and miners:</strong> switch your payout to a <code>btco1z…</code> address before Phase A, when blocks paying to old-style addresses become invalid. <a href="https://github.com/Pan0ramix/bitcoinoil/blob/btco/pq-fork/doc/post-quantum.md">Details in the guide</a>.</li>
+      <li><strong>Exchanges and services:</strong> upgrade before the guard window, and move hot and cold wallet balances before the switch-off.</li>
+    </ul>
   </div>
 </section>
 
@@ -269,7 +332,7 @@ make -j4</code></pre>
   <div class="wrap">
     <div class="head">
       <h2>Project status</h2>
-      <p>Last reviewed 26 Nov 2026.</p>
+      <p>Last reviewed 5 Dec 2026.</p>
     </div>
 
     <div class="network" id="network">
@@ -304,6 +367,7 @@ make -j4</code></pre>
           <tr><th scope="row">MWEB</th><td><span class="ok">Active on mainnet</span></td><td>Optional confidential payments since block 157,500.</td></tr>
           <tr><th scope="row">Community DNS seed</th><td><span class="ok">Included in 25.3.3</span></td><td>Helps new nodes find peers.</td></tr>
           <tr><th scope="row">Public block explorer</th><td><span class="ok">Live</span></td><td><a href="https://btco-explorer.rodb2008.com/">btco-explorer.rodb2008.com</a>, run by rodb, with MWEB support.</td></tr>
+          <tr><th scope="row">Post-quantum upgrade</th><td><span class="wip">In testing</span></td><td>No activation height is set. <a href="#pq">See the plan</a>.</td></tr>
           <tr><th scope="row">BTC and BTCO atomic swaps</th><td><span class="wip">In development</span></td><td>No public swap tool is available.</td></tr>
           <tr><th scope="row">Electrum wallet</th><td><span class="wip">Experimental</span></td><td>For testing only. Do not use it with real funds.</td></tr>
           <tr><th scope="row">Desktop code signing</th><td><span class="no">Unsigned</span></td><td>Verify Windows and macOS files before opening them.</td></tr>

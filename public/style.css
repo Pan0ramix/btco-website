@@ -219,3 +219,12 @@ tbody tr:last-child td { border-bottom: 0; }
 .faq details p { color: var(--ink-2); margin: 0 0 14px; }
 .blocks a { font-family: var(--mono); }
 @media (max-width: 520px) { #privacy .spec div, .spec div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Post-quantum upgrade */
+.pq-banner { background: var(--paper-2); border-bottom: 1px solid var(--line); border-left: 4px solid var(--wip); }
+.pq-banner p { margin: 0; padding: 9px 0; font-size: .95rem; }
+.pq-who { margin-top: 24px; max-width: 80ch; }
+.pq-who strong { color: var(--ink); }
+#pq .head .eyebrow { color: var(--wip); }
+#pq .btn { margin: 0 6px 6px 0; }
+#pq .state td { white-space: normal; min-width: 180px; }
