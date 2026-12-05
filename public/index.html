@@ -159,6 +159,7 @@
       <li><strong>Electrum users:</strong> Electrum cannot hold post-quantum coins yet. Move your coins to BitcoinOil Core (the Qt wallet) before Phase A and before the switch-off.</li>
       <li><strong>Pools and miners:</strong> switch your payout to a <code>btco1z…</code> address before Phase A, when blocks paying to old-style addresses become invalid. <a href="https://github.com/Pan0ramix/bitcoinoil/blob/btco/pq-fork/doc/post-quantum.md">Details in the guide</a>.</li>
       <li><strong>Exchanges and services:</strong> upgrade before the guard window, and move hot and cold wallet balances before the switch-off.</li>
+      <li><strong>Multisig and time-locked coins:</strong> after the switch-off only single-key <code>btco1z…</code> coins can be spent. There is no post-quantum multisig, and old-style scripts stop working. Move multisig and cold-storage balances to single-key <code>btco1z…</code> addresses before the switch-off. Coins in a time lock that opens after the switch-off cannot be moved in time and will be frozen.</li>
     </ul>
   </div>
 </section>
