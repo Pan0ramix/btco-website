@@ -32,20 +32,18 @@
     </a>
     <nav class="nav-wide" aria-label="Sections">
       <a href="#start">Get started</a>
-      <a href="#privacy">Privacy</a>
       <a href="#pq">Post-quantum</a>
       <a href="#mining">For pools</a>
       <a href="#status">Project status</a>
     </nav>
-    <a class="btn btn-small top-cta" href="#download">Get BitcoinOil Core</a>
+    <a class="btn btn-small top-cta" href="#download">Get BitcoinOil Core 25.4.0</a>
     <details class="nav-narrow">
       <summary>Sections</summary>
       <nav aria-label="Sections">
         <a href="#start">Get started</a>
         <a href="#download">Download</a>
         <a href="#node">Run a node</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#pq">Post-quantum upgrade</a>
+          <a href="#pq">Post-quantum upgrade</a>
         <a href="#mining">For pools</a>
         <a href="#status">Project status</a>
         <a href="#faq">Questions</a>
@@ -54,9 +52,9 @@
   </div>
 </header>
 
-<aside class="pq-banner" aria-label="Upcoming upgrade">
+<aside class="pq-banner" aria-label="Mandatory upgrade">
   <div class="wrap">
-    <p><strong>Post-quantum upgrade, in testing.</strong> No activation height is set yet. <a href="#pq">What it is and what to do</a></p>
+    <p><strong>Mandatory upgrade before block 164,280 (about 21 Dec 2026).</strong> BitcoinOil Core 25.4.0 is a hard fork for every node, pool, exchange and wallet. <a href="#pq">Timeline and what to do</a></p>
   </div>
 </aside>
 
@@ -66,7 +64,7 @@
   <div class="wrap">
     <p class="eyebrow">Community run · Launched in 2024 · SHA-256</p>
     <h1>BitcoinOil: Bitcoin's code, moving to quantum-resistant signatures.</h1>
-    <p class="lead">BitcoinOil (BTCO) runs on its own blockchain. Its software is based on Bitcoin Core 25. Bitcoin pools can mine it alongside Bitcoin with the same work. Since block 157,500 it has MWEB, the optional confidential payments first built for Litecoin. As far as we know, BTCO is the first SHA-256 coin with MWEB. MWEB will be paused by the planned <a href="#pq">post-quantum upgrade</a>.</p>
+    <p class="lead">BitcoinOil (BTCO) runs on its own blockchain. Its software is based on Bitcoin Core 25. Bitcoin pools can mine it alongside Bitcoin with the same work. Release 25.4.0 adds post-quantum addresses, which become valid at block 165,000. <a href="#pq">Read the upgrade timeline</a>.</p>
     <div class="actions">
       <a class="btn" href="#start">Get started</a>
       <a class="btn btn-ghost" href="https://github.com/escapeneo/bitcoinoil/releases">GitHub releases</a>
@@ -75,7 +73,7 @@
       <div><dt>Target block time</dt><dd>6 minutes</dd></div>
       <div><dt>Maximum supply</dt><dd>18,590,000 BTCO</dd></div>
       <div><dt>Difficulty</dt><dd>Adjusts every block</dd></div>
-      <div><dt>Privacy</dt><dd>MWEB, until the post-quantum upgrade</dd></div>
+      <div><dt>Signatures</dt><dd>Post-quantum (SLH-DSA) from block 165,000</dd></div>
     </dl>
     <p class="hero-note">Small project, honest status: <a href="#status">see what works today and what doesn't</a>.</p>
   </div>
@@ -110,56 +108,59 @@
 <section id="pq">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">In testing · No activation height set</p>
+      <p class="eyebrow">Release 25.4.0 · Mandatory hard fork · Heights are fixed</p>
       <h2>Post-quantum upgrade</h2>
-      <p>BitcoinOil is preparing an upgrade that moves coins to quantum-resistant addresses. It is in testing and nothing described here is in force yet. This section was last updated on 5 Dec 2026.</p>
+      <p>BitcoinOil Core 25.4.0 activates the post-quantum upgrade (BTCOIL-PQ-001) on mainnet. It is a hard fork and mandatory for every node, pool, exchange and wallet: <strong>everyone must be upgraded before block 164,280</strong>. This section was last updated on 17 Dec 2026.</p>
     </div>
 
-    <div class="two">
-      <div>
-        <h3>Why</h3>
-        <p>Today's BTCO addresses are protected by signatures (ECDSA and Schnorr) that a large enough quantum computer could forge. No such computer exists today. The upgrade adds addresses protected by hash-based signatures (SLH-DSA, NIST FIPS 205), which do not depend on the maths a quantum computer would break.</p>
-        <p>New addresses start with <code>btco1z</code> and are 64 characters long. They use the P2MR output type from BIP 360.</p>
-      </div>
-      <div>
-        <h3>Status</h3>
-        <p>The code is a draft pull request and is being tested. <strong>No activation height is set</strong>, and no date is promised. The schedule below is planned and may change. When a release sets the height, we'll post it here.</p>
-        <p><a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/pull/27">Draft pull request #27</a> <a class="btn btn-small btn-ghost" href="https://github.com/Pan0ramix/bitcoinoil/blob/btco/pq-fork/doc/post-quantum.md">Read the guide</a></p>
-      </div>
-    </div>
-
-    <h3 class="sub">Planned stages</h3>
-    <p class="note">Counted from <strong>PQHeight</strong>, the height at which the upgrade starts. Blocks are 6 minutes apart, so the times are approximate. PQHeight is planned for about 5 days after the release that sets it.</p>
+    <h3 class="sub">Timeline</h3>
+    <p class="note">Only block heights count. Blocks are 6 minutes apart, and the dates are estimates counted from block 163,321 on 17 December 2026.</p>
     <div class="table-wrap">
       <table class="state">
-        <caption class="sr">Planned stages of the post-quantum upgrade</caption>
-        <thead><tr><th scope="col">Stage</th><th scope="col">When (planned)</th><th scope="col">What changes</th></tr></thead>
+        <caption class="sr">Stages of the post-quantum upgrade</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Block height</th><th scope="col">Estimated date</th><th scope="col">What changes</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Guard window</th><td>720 blocks before PQHeight (about 3 days)</td><td>No output may be a post-quantum one yet. This keeps early payments from being exploited.</td></tr>
-          <tr><th scope="row">Upgrade starts</th><td>PQHeight</td><td><code>btco1z…</code> addresses become valid. MWEB is paused: coins can only leave it, to a <code>btco1z…</code> address.</td></tr>
-          <tr><th scope="row">Phase A</th><td>PQHeight + 2,016 blocks (about 8 days)</td><td>All new outputs must be post-quantum, including mining rewards. Old-style coins can still be spent, but only to <code>btco1z…</code> addresses.</td></tr>
-          <tr><th scope="row">Old signatures switched off</th><td>PQHeight + 6,720 blocks (about 4 weeks)</td><td>ECDSA and Schnorr signatures stop working. Coins still in old-style addresses are frozen.</td></tr>
+          <tr><th scope="row">Guard window starts</th><td class="mono">164,280</td><td>about 21 Dec 2026</td><td>Everyone must be upgraded by now. No output may be a post-quantum one yet, which keeps early payments from being exploited.</td></tr>
+          <tr><th scope="row">PQHeight: upgrade starts</th><td class="mono">165,000</td><td>about 24 Dec 2026</td><td>New <code>btco1z…</code> post-quantum addresses work. Old addresses still work.</td></tr>
+          <tr><th scope="row">Phase A</th><td class="mono">167,016</td><td>about 1–2 Jan 2027</td><td>Every new output, block rewards included, must be <code>btco1z…</code>. Old coins can still be spent, but only into <code>btco1z…</code> addresses.</td></tr>
+          <tr><th scope="row">Classical switch-off</th><td class="mono">178,440</td><td>about 18 Feb 2027</td><td>ECDSA and Schnorr signatures stop working. Coins left on old addresses are frozen for good.</td></tr>
         </tbody>
       </table>
     </div>
 
     <aside class="warn">
-      <strong>Frozen coins.</strong> After the switch-off, coins that were not moved cannot be spent. They stay on the chain and the keys stay in your wallet, but <strong>we make no promise that they can ever be recovered</strong>. Move your coins before the switch-off.
+      <strong>Frozen coins.</strong> After block 178,440, coins that were not moved cannot be spent. They stay on the chain and the keys stay in your wallet, but <strong>we make no promise that they can ever be recovered</strong>. Move your coins before then.
     </aside>
+
+    <div class="two">
+      <div>
+        <h3>Why</h3>
+        <p>Today's BTCO addresses are protected by signatures (ECDSA and Schnorr) that a large enough quantum computer could forge. No such computer exists today. The upgrade adds addresses protected by hash-based signatures, which do not depend on the maths a quantum computer would break.</p>
+        <p>The signature scheme is SLH-DSA-SHA2-128s (NIST FIPS 205). It relies only on SHA-256. Addresses use the Pay-to-Merkle-Root output type from BIP 360 (witness v2, bech32m) and start with <code>btco1z</code>.</p>
+        <p>MWEB, which has never held coins on mainnet, is paused from block 165,000.</p>
+      </div>
+      <div>
+        <h3>Fees</h3>
+        <p>Post-quantum signatures are large. Spending a <code>btco1z…</code> input takes about 2,023 vB. With the minimum fee of 1 sat/vB, that is about 2,023 sat per input.</p>
+        <h3>How it was tested</h3>
+        <p>On 17 Dec 2026 we ran a full testnet rehearsal with the miners.science pool. Every stage came on time, with zero rejected blocks or transactions. Payouts were signed by the node wallet and by the pool's own independent signer, and a frozen legacy coin was correctly rejected after the switch-off. The releases are built reproducibly with Guix.</p>
+        <p><strong>Candidly:</strong> the consensus code was reviewed with AI assistance. No independent human review of it has been published yet.</p>
+      </div>
+    </div>
+    <p><a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases/tag/v25.4.0">Release 25.4.0</a> <a class="btn btn-small btn-ghost" href="https://github.com/escapeneo/bitcoinoil/blob/main/doc/post-quantum.md">Read the guide</a></p>
 
     <h3 class="sub">What you need to do</h3>
     <ol class="steps pq-steps">
-      <li><h3>Upgrade the wallet</h3><p>When the release that sets the height is out, install it and verify the download as usual. Do this before the guard window starts.</p></li>
-      <li><h3>Send your coins to a new address</h3><p>Send them to a <code>btco1z…</code> address of your own wallet before the switch-off. In BitcoinOil Core (Qt), use the "Migrate now" button on the Overview page.</p></li>
+      <li><h3>Upgrade before block 164,280</h3><p>Install BitcoinOil Core 25.4.0 and verify the download as usual. This applies to every node, pool, exchange and wallet.</p></li>
+      <li><h3>Send your coins to a new address</h3><p>Between block 165,000 and block 178,440, send your coins to a new <code>btco1z…</code> address of your own wallet in BitcoinOil Core (Qt or command line).</p></li>
       <li><h3>Back up again</h3><p>Old backups do not contain the new post-quantum keys. Once your wallet has made its first <code>btco1z…</code> address, back it up again: File &gt; Backup Wallet in Qt, or <code>backupwallet</code>.</p></li>
-      <li><h3>Move coins out of MWEB</h3><p>If you hold MWEB coins, move them out before the switch-off. From PQHeight on, they can only go to a <code>btco1z…</code> address. MWEB coins left inside after the switch-off are frozen.</p></li>
     </ol>
     <ul class="ticks pq-who">
       <li><strong>Exchange or pool users:</strong> follow your operator's notice. You don't need to act unless they tell you to.</li>
-      <li><strong>Electrum users:</strong> Electrum cannot hold post-quantum coins yet. Move your coins to BitcoinOil Core (the Qt wallet) before Phase A and before the switch-off.</li>
-      <li><strong>Pools and miners:</strong> switch your payout to a <code>btco1z…</code> address before Phase A, when blocks paying to old-style addresses become invalid. <a href="https://github.com/Pan0ramix/bitcoinoil/blob/btco/pq-fork/doc/post-quantum.md">Details in the guide</a>.</li>
-      <li><strong>Exchanges and services:</strong> upgrade before the guard window, and move hot and cold wallet balances before the switch-off.</li>
-      <li><strong>Multisig and time-locked coins:</strong> after the switch-off only single-key <code>btco1z…</code> coins can be spent. There is no post-quantum multisig, and old-style scripts stop working. Move multisig and cold-storage balances to single-key <code>btco1z…</code> addresses before the switch-off. Coins in a time lock that opens after the switch-off cannot be moved in time and will be frozen.</li>
+      <li><strong>Electrum users:</strong> Electrum-BTCO can pay to <code>btco1z…</code> addresses but cannot hold coins in them, because it cannot make SLH-DSA signatures. Move your coins to a <code>btco1z…</code> address in BitcoinOil Core before block 178,440.</li>
+      <li><strong>Pools and miners:</strong> switch your payout to a <code>btco1z…</code> address before Phase A (block 167,016), when blocks paying to old-style addresses become invalid. <a href="https://github.com/escapeneo/bitcoinoil/blob/main/doc/post-quantum.md">Details in the guide</a>.</li>
+      <li><strong>Exchanges and services:</strong> upgrade before block 164,280, and move hot and cold wallet balances to <code>btco1z…</code> addresses before block 178,440.</li>
+      <li><strong>Multisig and time-locked coins:</strong> there is no post-quantum multisig. Move multisig and time-locked coins to single-key <code>btco1z…</code> addresses before block 178,440. Coins in a time lock that opens after the switch-off cannot be moved in time and will be frozen.</li>
     </ul>
   </div>
 </section>
@@ -167,26 +168,26 @@
 <section id="download">
   <div class="wrap">
     <div class="head">
-      <h2>BitcoinOil Core 25.3.3</h2>
-      <p>The release files are built with Guix, a reproducible build system, and are only published on GitHub. Still on 25.2.0? Upgrade now: it cannot follow the chain past block 157,499.</p>
+      <h2>BitcoinOil Core 25.4.0</h2>
+      <p>The release files are built with Guix, a reproducible build system, and are only published on GitHub. Version 25.4.0 is mandatory: older versions will not follow the chain after the post-quantum hard fork. Upgrade before block 164,280.</p>
     </div>
     <div class="cards">
       <article class="card">
         <h3>Windows</h3>
         <p>64-bit installer (<code>win64-setup-unsigned.exe</code>) or portable zip (<code>win64.zip</code>).</p>
         <p class="warn-inline"><strong class="tag">Unsigned</strong> The installer has no publisher signature, so Windows may warn you. Verify the file before opening it.</p>
-        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">Windows files on GitHub</a>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases/tag/v25.4.0">Windows files on GitHub</a>
       </article>
       <article class="card">
         <h3>macOS</h3>
         <p>Apple Silicon (<code>arm64</code>) or Intel (<code>x86_64</code>) disk image, plus command-line archives.</p>
         <p class="warn-inline"><strong class="tag">Unsigned</strong> Verify the disk image first, then follow the three macOS steps in the release notes.</p>
-        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">macOS files on GitHub</a>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases/tag/v25.4.0">macOS files on GitHub</a>
       </article>
       <article class="card">
         <h3>Linux</h3>
         <p>x86_64 archive (<code>x86_64-linux-gnu.tar.gz</code>) with the graphical wallet, the daemon and the command-line tools.</p>
-        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases">Linux files on GitHub</a>
+        <a class="btn btn-small" href="https://github.com/escapeneo/bitcoinoil/releases/tag/v25.4.0">Linux files on GitHub</a>
       </article>
     </div>
 
@@ -195,29 +196,29 @@
         <h3>Verify your download before opening it</h3>
         <p>Download <code>SHA256SUMS</code> from the same release. Find the line with your exact filename. Then compute your file's hash:</p>
 <pre><code># Windows (PowerShell)
-Get-FileHash -Algorithm SHA256 .\bitcoinoil-25.3.3-win64-setup-unsigned.exe
+Get-FileHash -Algorithm SHA256 .\bitcoinoil-25.4.0-win64-setup-unsigned.exe
 # macOS
-shasum -a 256 bitcoinoil-25.3.3-arm64-apple-darwin-unsigned.dmg
+shasum -a 256 bitcoinoil-25.4.0-arm64-apple-darwin-unsigned.dmg
 # Linux
-sha256sum bitcoinoil-25.3.3-x86_64-linux-gnu.tar.gz</code></pre>
+sha256sum bitcoinoil-25.4.0-x86_64-linux-gnu.tar.gz</code></pre>
         <p>The two hashes must match. If they differ, leave the file unopened and download it again from the release page. A matching hash proves the file is intact. To check who built it, rebuild it with Guix or compare with other people's builds.</p>
       </div>
       <div>
         <h3>Build from source</h3>
         <p>Command-line tools, on Linux or macOS. For the graphical wallet and other options, follow the build notes in the repository.</p>
-<pre><code>git clone --branch v25.3.3 https://github.com/escapeneo/bitcoinoil.git
+<pre><code>git clone --branch v25.4.0 https://github.com/escapeneo/bitcoinoil.git
 cd bitcoinoil
 contrib/mweb/build_libfmt.sh "$HOME/btco-fmt"
 ./autogen.sh
 PKG_CONFIG_PATH="$HOME/btco-fmt/lib/pkgconfig" \
   ./configure --without-gui --with-incompatible-bdb
 make -j4</code></pre>
-        <p><code>src/bitcoinoild --version</code> should print <code>v25.3.3</code>.</p>
+        <p><code>src/bitcoinoild --version</code> should print <code>v25.4.0</code>.</p>
       </div>
     </div>
 
     <aside class="warn">
-      <strong>Electrum (light wallet) is experimental.</strong> It is for testing only. Do not use it with real funds. <a href="https://github.com/Pan0ramix/electrum-btco">Source and test notes</a>
+      <strong>Electrum (light wallet) is experimental.</strong> It is for testing only. Do not use it with real funds. It can pay to <code>btco1z…</code> addresses but cannot hold coins in them. <a href="https://github.com/Pan0ramix/electrum-btco">Source and test notes</a>
     </aside>
   </div>
 </section>
@@ -237,47 +238,6 @@ make -j4</code></pre>
   </div>
 </section>
 
-<section id="privacy">
-  <div class="wrap">
-    <div class="head">
-      <h2>What MWEB keeps private</h2>
-      <p>Standard BTCO payments, like Bitcoin payments, show addresses and amounts on the public chain. MWEB (Mimblewimble Extension Blocks) adds an optional confidential area to every block. BitcoinOil uses a port of Litecoin's MWEB code, which has run on Litecoin since 2022.</p>
-    </div>
-    <aside class="warn"><p><strong>MWEB is being phased out.</strong> The planned <a href="#pq">post-quantum upgrade</a> pauses MWEB at PQHeight: no new peg-ins and no new MWEB payments. From then until the old signatures are switched off (about 4 weeks later), MWEB coins can only be moved out, to a <code>btco1z…</code> address. MWEB coins still inside after that are frozen, with no promise of recovery. No height is set yet; MWEB works as before until then.</p></aside>
-    <div class="two">
-      <div>
-        <h3>How it works</h3>
-        <dl class="spec">
-          <div><dt>Amounts</dt><dd>Hidden inside MWEB. The network still checks that no coins are created from nothing.</dd></div>
-          <div><dt>Addresses</dt><dd>You share a <code>btcomweb1…</code> address. It does not appear as a reusable destination on the public chain.</dd></div>
-          <div><dt>History</dt><dd>Spent MWEB outputs can be removed, so the confidential area stays small.</dd></div>
-          <div><dt>Moving in and out</dt><dd>Moving BTCO into MWEB is a peg-in, moving it out is a peg-out. A peg-out must mature for six blocks before it can be spent.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>What observers can still see</h3>
-        <ul class="ticks">
-          <li>Amounts entering or leaving MWEB stay visible on the public chain. Timing and amounts can help observers link activity.</li>
-          <li>MWEB does not hide your IP address from network peers.</li>
-          <li>The more people use MWEB, the harder it is to single anyone out.</li>
-        </ul>
-        <h3>Why it's there</h3>
-        <ul class="ticks">
-          <li>Payments made inside MWEB don't expose their amounts to anyone reading the chain.</li>
-          <li>It is opt-in. Transparent payments, pools and audits work exactly as before.</li>
-        </ul>
-      </div>
-    </div>
-
-    <aside class="feature">
-      <p class="eyebrow">In development</p>
-      <h3>BTC and BTCO atomic swaps</h3>
-      <p>The goal is to trade BTC and BTCO directly between two people. A contract on both chains makes both payments happen, or neither, so no one holds the other's coins. Together with MWEB, that would let people move between Bitcoin and private BTCO payments without an exchange in the middle.</p>
-      <p class="note">There is no public swap tool yet. We'll post it under <a href="#status">Project status</a> when there is something to test.</p>
-    </aside>
-  </div>
-</section>
-
 <section id="mining" class="band">
   <div class="wrap">
     <div class="head">
@@ -290,10 +250,10 @@ make -j4</code></pre>
         <div><dt>AuxPoW chain ID</dt><dd class="mono">2828 (0x0B0C)</dd></div>
         <div><dt>RPC</dt><dd><code>getauxblock</code>, or <code>createauxblock</code> with <code>submitauxblock</code></dd></div>
         <div><dt>Difficulty</dt><dd>ASERT, every block, two-hour half-life</dd></div>
-        <div><dt>Payout address</dt><dd>Legacy <code>B…</code> or SegWit <code>btco1…</code></dd></div>
+        <div><dt>Payout address</dt><dd>Legacy <code>B…</code> or SegWit <code>btco1…</code> until block 167,016. After that, only <code>btco1z…</code>.</dd></div>
       </dl>
       <div>
-        <p>Run 25.3.3. It refreshes the work handed to pools during long gaps between blocks, so difficulty adjusts on time. Read the release notes for a known YIIMP submission issue.</p>
+        <p>Run 25.4.0, which is mandatory before block 164,280. It also refreshes the work handed to pools during long gaps between blocks, so difficulty adjusts on time. Read the release notes for a known YIIMP submission issue, and see the <a href="#pq">post-quantum timeline</a> for the payout address change.</p>
         <p>BTCO has a small mining network, and only pools that merge-mine it add to its security. We are looking for more independent pools. <a href="https://github.com/escapeneo/bitcoinoil/issues">Open an issue</a> and we'll help you set up.</p>
       </div>
     </div>
@@ -314,7 +274,7 @@ make -j4</code></pre>
           <tr><th scope="row">Maximum supply</th><td>21,000,000</td><td>18,590,000</td></tr>
           <tr><th scope="row">Target block time</th><td>10 minutes</td><td>6 minutes</td></tr>
           <tr><th scope="row">Difficulty adjustment</th><td>Every 2,016 blocks</td><td>Every block, ASERT with a two-hour half-life</td></tr>
-          <tr><th scope="row">Confidential payments</th><td>No</td><td>Optional, with MWEB</td></tr>
+          <tr><th scope="row">Signatures</th><td>ECDSA and Schnorr</td><td>ECDSA and Schnorr until block 178,440. Post-quantum (SLH-DSA) addresses from block 165,000.</td></tr>
           <tr><th scope="row">Proof of work</th><td>SHA-256d</td><td>SHA-256d, merge-mined with Bitcoin</td></tr>
           <tr><th scope="row">Initial block subsidy</th><td>50, halving every 210,000 blocks</td><td>50, halving every 185,900 blocks</td></tr>
         </tbody>
@@ -327,6 +287,8 @@ make -j4</code></pre>
       <li><time>Block 155,000</time><div><h4>Merge mining</h4><p>AuxPoW activated with chain ID 2828. The original developers had left, and community contributors took over.</p></div></li>
       <li><time datetime="2026-11-23">23 Nov 2026</time><div><h4>Hard fork at block 157,500</h4><p>ASERT difficulty and MWEB activated.</p></div></li>
       <li><time>Nov 2026</time><div><h4>25.3.3</h4><p>Fresher merge-mining work, a default wallet fee and a community DNS seed. <a href="https://github.com/escapeneo/bitcoinoil/releases">Release notes</a></p></div></li>
+      <li><time datetime="2026-12-17">17 Dec 2026</time><div><h4>Testnet rehearsal and 25.4.0</h4><p>A full testnet rehearsal of the post-quantum upgrade with miners.science, then release 25.4.0.</p></div></li>
+      <li><time>Block 165,000</time><div><h4>Post-quantum upgrade starts</h4><p>Hard fork with fixed heights: 164,280, 165,000, 167,016 and 178,440. <a href="#pq">Timeline</a></p></div></li>
     </ol>
   </div>
 </section>
@@ -335,7 +297,7 @@ make -j4</code></pre>
   <div class="wrap">
     <div class="head">
       <h2>Project status</h2>
-      <p>Last reviewed 5 Dec 2026.</p>
+      <p>Last reviewed 17 Dec 2026.</p>
     </div>
 
     <div class="network" id="network">
@@ -366,15 +328,14 @@ make -j4</code></pre>
         <caption class="sr">Status of each part of the project</caption>
         <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Core node and wallet</th><td><span class="ok">Released</span></td><td>25.3.3, built with Guix.</td></tr>
-          <tr><th scope="row">MWEB</th><td><span class="ok">Active on mainnet</span></td><td>Optional confidential payments since block 157,500.</td></tr>
-          <tr><th scope="row">Community DNS seed</th><td><span class="ok">Included in 25.3.3</span></td><td>Helps new nodes find peers.</td></tr>
-          <tr><th scope="row">Public block explorer</th><td><span class="ok">Live</span></td><td><a href="https://btco-explorer.rodb2008.com/">btco-explorer.rodb2008.com</a>, run by rodb, with MWEB support.</td></tr>
-          <tr><th scope="row">Post-quantum upgrade</th><td><span class="wip">In testing</span></td><td>No activation height is set. <a href="#pq">See the plan</a>.</td></tr>
+          <tr><th scope="row">Core node and wallet</th><td><span class="ok">Released</span></td><td>25.4.0, built with Guix.</td></tr>
+          <tr><th scope="row">Community DNS seed</th><td><span class="ok">Included</span></td><td>Helps new nodes find peers.</td></tr>
+          <tr><th scope="row">Public block explorer</th><td><span class="ok">Live</span></td><td><a href="https://btco-explorer.rodb2008.com/">btco-explorer.rodb2008.com</a>, run by rodb.</td></tr>
+          <tr><th scope="row">Post-quantum upgrade</th><td><span class="ok">Released in 25.4.0</span></td><td>Activates at block 165,000. Mandatory upgrade before block 164,280. <a href="#pq">See the timeline</a>.</td></tr>
           <tr><th scope="row">BTC and BTCO atomic swaps</th><td><span class="wip">In development</span></td><td>No public swap tool is available.</td></tr>
           <tr><th scope="row">Electrum wallet</th><td><span class="wip">Experimental</span></td><td>For testing only. Do not use it with real funds.</td></tr>
           <tr><th scope="row">Desktop code signing</th><td><span class="no">Unsigned</span></td><td>Verify Windows and macOS files before opening them.</td></tr>
-          <tr><th scope="row">Independent review of the consensus changes</th><td><span class="no">Not yet</span></td><td>The release notes describe AI-assisted reviews. No independent human review has been published.</td></tr>
+          <tr><th scope="row">Independent review of the consensus changes</th><td><span class="no">Not yet</span></td><td>The release notes describe AI-assisted reviews, including of the post-quantum code. No independent human review has been published.</td></tr>
         </tbody>
       </table>
     </div>
@@ -387,7 +348,7 @@ make -j4</code></pre>
     <div class="faq">
       <details><summary>Do I need BTCO to run a node?</summary><p>No. A node only downloads and checks blocks. It can hold a wallet, but it doesn't have to.</p></details>
       <details><summary>Can I use BitcoinOil on my phone?</summary><p>Not yet. BitcoinOil Core runs on Windows, macOS and Linux. The Electrum light wallet is still experimental.</p></details>
-      <details><summary>What can someone see when I use MWEB?</summary><p>They can see the amount and time when coins enter or leave MWEB. They can't see amounts or addresses for payments made inside it. MWEB doesn't hide your IP address.</p></details>
+      <details><summary>What happens if I do nothing?</summary><p>If your node is not upgraded before block 164,280, it will not follow the chain after the hard fork. Coins left on old addresses are frozen for good after block 178,440, with no promise of recovery. Upgrade, then move your coins to a <code>btco1z…</code> address of your own wallet.</p></details>
       <details><summary>How do I check my node without trusting the explorer?</summary><p>Ask another node operator for the block hash at a height you both have, and compare it with <code>bitcoinoil-cli getblockhash HEIGHT</code>.</p></details>
       <details><summary>Where can I buy BTCO?</summary><p>This site doesn't list markets or prices. Be careful with anyone who contacts you offering to sell BTCO.</p></details>
     </div>
@@ -412,7 +373,7 @@ make -j4</code></pre>
 
 <footer class="foot">
   <div class="wrap">
-    <p>BitcoinOil is free software under the <a href="https://github.com/escapeneo/bitcoinoil/blob/v25.3.3/COPYING">MIT licence</a>, provided as is, without warranty. Nothing on this site is financial advice.</p>
+    <p>BitcoinOil is free software under the <a href="https://github.com/escapeneo/bitcoinoil/blob/v25.4.0/COPYING">MIT licence</a>, provided as is, without warranty. Nothing on this site is financial advice.</p>
     <p>This page uses no analytics, cookies or embedded third-party content.</p>
     <p><a href="https://github.com/escapeneo/bitcoinoil">Source</a> · <a href="https://github.com/escapeneo/bitcoinoil/releases">Releases</a> · <a href="https://github.com/escapeneo/bitcoinoil/issues">Issues</a></p>
   </div>
