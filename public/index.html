@@ -137,7 +137,6 @@
         <h3>Why</h3>
         <p>Today's BTCO addresses are protected by signatures (ECDSA and Schnorr) that a large enough quantum computer could forge. No such computer exists today. The upgrade adds addresses protected by hash-based signatures, which do not depend on the maths a quantum computer would break.</p>
         <p>The signature scheme is SLH-DSA-SHA2-128s (NIST FIPS 205). It relies only on SHA-256. Addresses use the Pay-to-Merkle-Root output type from BIP 360 (witness v2, bech32m) and start with <code>btco1z</code>.</p>
-        <p>MWEB, which has never held coins on mainnet, is paused from block 165,000.</p>
       </div>
       <div>
         <h3>Fees</h3>
@@ -285,7 +284,7 @@ make -j4</code></pre>
     <ol class="timeline">
       <li><time datetime="2024-10-19">19 Oct 2024</time><div><h4>Launch</h4><p>Genesis block.</p></div></li>
       <li><time>Block 155,000</time><div><h4>Merge mining</h4><p>AuxPoW activated with chain ID 2828. The original developers had left, and community contributors took over.</p></div></li>
-      <li><time datetime="2026-11-23">23 Nov 2026</time><div><h4>Hard fork at block 157,500</h4><p>ASERT difficulty and MWEB activated.</p></div></li>
+      <li><time datetime="2026-11-23">23 Nov 2026</time><div><h4>Hard fork at block 157,500</h4><p>ASERT difficulty activated.</p></div></li>
       <li><time>Nov 2026</time><div><h4>25.3.3</h4><p>Fresher merge-mining work, a default wallet fee and a community DNS seed. <a href="https://github.com/escapeneo/bitcoinoil/releases">Release notes</a></p></div></li>
       <li><time datetime="2026-12-17">17 Dec 2026</time><div><h4>Testnet rehearsal and 25.4.0</h4><p>A full testnet rehearsal of the post-quantum upgrade with miners.science, then release 25.4.0.</p></div></li>
       <li><time>Block 165,000</time><div><h4>Post-quantum upgrade starts</h4><p>Hard fork with fixed heights: 164,280, 165,000, 167,016 and 178,440. <a href="#pq">Timeline</a></p></div></li>
